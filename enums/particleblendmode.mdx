@@ -1,0 +1,27 @@
+---
+title: "ParticleBlendMode"
+description: "ParticleBlendMode"
+icon: "droplet"
+---
+
+The `ParticleBlendMode` enum defines how a [ParticleEmitter](/classes/particleemitter)'s
+particles are blended with what is behind them. Each value is an
+[EnumItem](/types/enumitem) accessed through `Enum.ParticleBlendMode`.
+
+## Values
+### `Enum.ParticleBlendMode.Mix`
+The particles are drawn normally on top of what is behind them.
+
+### `Enum.ParticleBlendMode.Additive`
+The particles' color is added to what is behind them, making them glow. Useful for fire, sparks and other light effects.
+
+---
+
+## Methods
+### `GetEnumItems(): { ParticleBlendMode }`
+Returns a table of every `ParticleBlendMode` value. Example:
+```lua
+for _, item in Enum.ParticleBlendMode:GetEnumItems() do
+    print(item.Name)
+end
+```

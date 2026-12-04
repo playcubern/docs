@@ -26,3 +26,30 @@ local npc = workspace.Npc
 npc.Character.WalkSpeed = 10
 npc.Character:MoveTo(Vector3.new(20, 0, 20))
 ```
+
+### `HeadTracking: boolean`
+Whether the Npc's head turns to look at a target. When `true`, the head follows
+`HeadTrackingTarget` if it is set, otherwise the nearest player within
+`HeadTrackingRange`. Defaults to `false`. Example:
+```lua
+local npc = workspace.Npc
+
+npc.HeadTracking = true
+npc.HeadTrackingRange = 20
+```
+
+### `HeadTrackingRange: number`
+How close, in studs, a player has to be for the Npc to look at them when
+`HeadTracking` is enabled and no `HeadTrackingTarget` is set. Must be `0` or
+greater. Defaults to `10`.
+
+### `HeadTrackingTarget: DynamicInstance?`
+A specific object for the Npc to look at while `HeadTracking` is enabled. When
+it is a [Character](/classes/character) or another Npc, the Npc looks at its
+head. Set it to `nil` to go back to looking at the nearest player. Example:
+```lua
+local npc = workspace.Npc
+
+npc.HeadTracking = true
+npc.HeadTrackingTarget = workspace.Part
+```

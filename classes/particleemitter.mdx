@@ -1,0 +1,102 @@
+---
+title: "ParticleEmitter"
+description: "ParticleEmitter"
+icon: "sparkles"
+---
+
+<Note iconType="regular">
+  ParticleEmitter inherits DynamicInstance.
+</Note>
+
+A ParticleEmitter sends out a stream of small, camera-facing particles from its
+position. Use it for effects such as smoke, sparks, fire, dust or magic. It
+emits continuously while `Enabled` is `true`, and can also release a single
+burst with `Emit`.
+
+Particles leave the emitter along its up direction (its local Y axis), spread out by
+`SpreadAngle`, and are pulled by `Acceleration` over their `Lifetime`.
+
+```lua
+local emitter = Instance.new("ParticleEmitter", workspace)
+emitter.Position = Vector3.new(0, 5, 0)
+emitter.Rate = 50
+emitter.Color = Color3.fromHex("#ff8800")
+emitter.Acceleration = Vector3.new(0, 4, 0)
+```
+
+## Properties
+### `Enabled: boolean`
+Whether the emitter is continuously emitting particles. Set it to `false` to
+stop emitting new particles while letting existing ones finish their lifetime.
+Defaults to `true`. Example:
+```lua
+script.Parent.Enabled = false
+```
+
+### `Rate: number`
+How many particles are emitted per second. Must be `0` or greater; a rate of `0`
+stops continuous emission. Defaults to `20`.
+
+<Note iconType="regular">
+  The number of particles alive at once is `Rate × Lifetime`, capped at `4000`.
+</Note>
+
+### `Lifetime: number`
+How long, in seconds, each particle lives before disappearing. Must be greater
+than `0`. Defaults to `2`.
+
+### `Speed: number`
+The initial speed of each particle, in studs per second. Must be `0` or greater.
+Defaults to `5`.
+
+### `SpreadAngle: number`
+How far, in degrees, particles can deviate from the emitter's direction. `0`
+emits in a straight line and `180` emits in every direction. Must be between `0`
+and `180`. Defaults to `15`.
+
+### `Acceleration: Vector3`
+A constant force applied to every particle, in studs per second squared. Use a
+negative Y value for gravity or a positive one for rising smoke. Defaults to
+`Vector3.zero`. Example:
+```lua
+script.Parent.Acceleration = Vector3.new(0, -9.8, 0)
+```
+
+### `Color: Color3`
+The color of the particles. Defaults to white. Example:
+```lua
+script.Parent.Color = Color3.fromHex("#00aaff")
+```
+
+### `Transparency: number`
+How transparent the particles are, from `0` (fully opaque) to `1` (fully
+transparent). Must be between `0` and `1`. Defaults to `0`.
+
+### `Size: number`
+The size of each particle, in studs. Must be `0` or greater. Defaults to `1`.
+
+### `BlendMode: ParticleBlendMode`
+How particles are blended with what is behind them. See the
+[ParticleBlendMode](/enums/particleblendmode) enum for the available values.
+Defaults to `Enum.ParticleBlendMode.Mix`. Example:
+```lua
+script.Parent.BlendMode = Enum.ParticleBlendMode.Additive
+```
+
+### `TextureId: number`
+The asset ID of the image drawn on each particle. Set it to `0` to use plain
+square particles. Defaults to `0`.
+
+## Methods
+### `Emit(count: number?): ()`
+Immediately emits a single burst of `count` particles, independent of `Enabled`
+and `Rate`. `count` defaults to `16` and must be between `0` and `1000`. When
+called from a server script, the burst is shown to every client. Example:
+```lua
+local emitter = script.Parent
+
+-- Burst of sparks when touched
+emitter.Parent.Touched:Connect(function()
+    emitter:Emit(50)
+end)
+```
