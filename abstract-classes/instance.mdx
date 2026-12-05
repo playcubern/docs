@@ -40,6 +40,15 @@ workspace.Part.Archivable = false
 print(workspace.Part:Clone()) -- nil
 ```
 
+### `Tags: { string }`
+The tags on the instance. To change them, use [`AddTag`](#addtag-tag%3A-string-%3A-boolean)
+and [`RemoveTag`](#removetag-tag%3A-string-%3A-nil). Example:
+```lua
+for _, tag in workspace.Part.Tags do
+    print(tag)
+end
+```
+
 ---
 
 ## Constructors

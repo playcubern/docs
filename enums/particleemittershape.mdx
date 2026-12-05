@@ -1,0 +1,33 @@
+---
+title: "ParticleEmitterShape"
+description: "ParticleEmitterShape"
+icon: "shapes"
+---
+
+The `ParticleEmitterShape` enum defines the area that a
+[ParticleEmitter](/classes/particleemitter)'s particles spawn from. Each value is an
+[EnumItem](/types/enumitem) accessed through `Enum.ParticleEmitterShape`.
+
+The size of the `Box` and `Sphere` shapes comes from the emitter's `Scale`.
+
+## Values
+### `Enum.ParticleEmitterShape.Point`
+Every particle spawns at the emitter's exact position. This is the default.
+
+### `Enum.ParticleEmitterShape.Box`
+Particles spawn at random points inside a box the size of the emitter's `Scale`.
+
+### `Enum.ParticleEmitterShape.Sphere`
+Particles spawn at random points inside a sphere. Its diameter is the largest
+axis of the emitter's `Scale`.
+
+---
+
+## Methods
+### `GetEnumItems(): { ParticleEmitterShape }`
+Returns a table of every `ParticleEmitterShape` value. Example:
+```lua
+for _, item in Enum.ParticleEmitterShape:GetEnumItems() do
+    print(item.Name)
+end
+```
