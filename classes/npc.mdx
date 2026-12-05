@@ -1,6 +1,6 @@
 ---
 title: "Npc"
-description: "Npc"
+description: "A script-controlled character, such as a shopkeeper, guard or enemy."
 icon: "robot"
 ---
 
@@ -8,13 +8,38 @@ icon: "robot"
   Npc inherits DynamicInstance.
 </Note>
 
-A non-player character. An Npc holds a [Character](/classes/character), which
-is the body that appears and moves in the world, and can be controlled by
-scripts with the Character's `Move`, `MoveTo` and `Jump` methods.
+A non-player character: a figure in the world that is driven by scripts rather
+than by a player. Use it for shopkeepers, guards, enemies, pets or anything else
+that should walk, jump and react on its own.
+
+Every Npc holds a [Character](/classes/character), the same kind of body a
+player has. The Character is what appears in the world: it has health, an
+appearance and physics, and it moves when you call its `Move`, `MoveTo` and
+`Jump` methods. The Npc itself is the container you place, find and script.
+
+An Npc's character is simulated on the server, or on the client if the Npc was
+created there, so movement calls only take effect on that side.
+
+```lua
+local npc = workspace.Npc
+local character = npc.Character
+
+character.WalkSpeed = 12
+character:MoveTo(Vector3.new(20, 0, 20))
+
+character.MoveToFinished:Connect(function(reached: boolean)
+    if reached then
+        character:Jump()
+    end
+end)
+```
 
 The Npc's `Position`, `Rotation` and `Scale` are those of its Character, so
-setting them moves the Character. An Npc is always anchored and never collides
-or fires touch events itself; its Character handles physics instead.
+setting them teleports or resizes the Character. The Npc itself is always
+anchored and never collides or fires touch events; its Character handles
+physics and collisions instead. In addition to everything inherited from
+[DynamicInstance](/abstract-classes/dynamicinstance), it has the following
+members.
 
 ## Properties
 ### `Character: Character`
