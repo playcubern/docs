@@ -17,6 +17,15 @@ The Y UDim.
 
 ---
 
+## Constructors
+### `UDim2.new(xScale: number?, xOffset: number?, yScale: number?, yOffset: number?): UDim2`
+Creates a new UDim2. All parameters default to 0 if not provided. Example:
+```lua
+local size = UDim2.new(0.5, 0, 0, 100) -- half the parent's width, 100 pixels tall
+```
+
+---
+
 ## Operators
 ### Addition: `+`
 Adds two UDim2 values together.

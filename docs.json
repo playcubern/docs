@@ -126,7 +126,8 @@
               "services/soundservice",
               "services/httpservice",
               "services/graphicsservice",
-              "services/collectionservice"
+              "services/collectionservice",
+              "services/interactionpromptservice"
             ]
           },
           {
@@ -137,6 +138,7 @@
               "classes/npc",
               "classes/spawnpoint",
               "classes/clickdetector",
+              "classes/interactionprompt",
               "classes/camera"
             ]
           },
