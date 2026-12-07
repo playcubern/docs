@@ -8,9 +8,7 @@ icon: "computer-mouse"
   InputService inherits Instance.
 </Note>
 
-The InputService provides access to the player's input, such as keyboard,
-mouse, touch and gamepad events, the current mouse position and helpers for
-converting screen positions into world-space rays.
+Provides access to the player's keyboard, mouse, touch and gamepad input.
 
 ## Properties
 ### `MousePosition: Vector2`
@@ -33,16 +31,14 @@ Whether the game window currently has focus.
 
 ## Methods
 ### `ProjectRayOrigin(screenPosition: Vector2): Vector3`
-Returns the world-space origin of a ray cast from the given screen position,
-starting at the camera. Example:
+Returns the world-space origin of a ray from the given screen position. Example:
 ```lua
 local inputService = game:GetService("InputService")
 local origin = inputService:ProjectRayOrigin(inputService.MousePosition)
 ```
 
 ### `ProjectRayNormal(screenPosition: Vector2): Vector3`
-Returns the world-space direction of a ray cast from the given screen
-position. Used together with `ProjectRayOrigin` to raycast from the mouse.
+Returns the world-space direction of a ray from the given screen position.
 Example:
 ```lua
 local inputService = game:GetService("InputService")
@@ -90,25 +86,22 @@ Returns the [KeyCode](/enums/keycode) matching the given string.
 
 ## Events
 ### `WindowFocused: Event`
-Fired whenever the game window gains focus.
+Fired when the game window gains focus.
 
 ### `WindowFocusReleased: Event`
-Fired whenever the game window loses focus.
+Fired when the game window loses focus.
 
 <Note iconType="regular">
   The input events below only fire on the client, so connect to them from a
   [LocalScript](/classes/localscript).
 </Note>
 
-Each input event passes an [InputObject](/types/inputobject) describing the
-input, and a `gameProcessed` boolean. `gameProcessed` is `true` when the input
-was already handled by something else, such as typing into a
-[UiTextInput](/classes/uitextinput) or clicking a button, so most gameplay code
-should ignore those inputs.
+Each input event passes an [InputObject](/types/inputobject) and a
+`gameProcessed` boolean, which is `true` when the UI already handled the input,
+such as typing in a [UiTextInput](/classes/uitextinput).
 
 ### `InputBegan: Event<InputObject, boolean>`
-Fired when an input starts, such as a key, mouse button, touch or gamepad
-button being pressed. Example:
+Fired when a key, button or touch is pressed. Example:
 ```lua
 local inputService = game:GetService("InputService")
 
@@ -122,8 +115,8 @@ end)
 ```
 
 ### `InputChanged: Event<InputObject, boolean>`
-Fired when an ongoing input changes, such as the mouse moving, the wheel
-scrolling, a finger dragging, or a thumbstick or trigger moving. Example:
+Fired when an input changes, such as the mouse, wheel, a touch, thumbstick or
+trigger moving. Example:
 ```lua
 local inputService = game:GetService("InputService")
 
@@ -137,5 +130,4 @@ end)
 ```
 
 ### `InputEnded: Event<InputObject, boolean>`
-Fired when an input ends or is cancelled, such as a key, mouse button, touch or
-gamepad button being released.
+Fired when an input is released or cancelled.

@@ -4,14 +4,13 @@ description: "DataStore"
 icon: "hard-drive"
 ---
 
-A `DataStore` is a persistent key-value store used to save and load data that
-survives between sessions. DataStores are obtained from the
-[DataStoreService](/services/datastoreservice) with `GetDataStore`.
+Saves and loads data between sessions. Get one with
+[DataStoreService:GetDataStore](/services/datastoreservice).
 
 ## Methods
 ### `GetAsync(key: string): any`
-Returns the value stored at the given key, or `nil` if no value has been set. The return value is cached for 4 seconds.
-Example:
+Returns the value at the given key, or `nil` if there is none. Cached for 4
+seconds. Example:
 ```lua
 local store = game:GetService("DataStoreService"):GetDataStore("PlayerData")
 
@@ -20,8 +19,7 @@ print(coins)
 ```
 
 ### `SetAsync(key: string, value: any): boolean`
-Stores `value` at the given key. Returns `true` if the value was saved
-successfully. Example:
+Stores `value` at the given key. Returns whether it succeeded. Example:
 ```lua
 local store = game:GetService("DataStoreService"):GetDataStore("PlayerData")
 
@@ -32,8 +30,7 @@ end
 ```
 
 ### `RemoveAsync(key: string): boolean`
-Removes the value stored at the given key. Returns `true` if the value was
-removed successfully. Example:
+Removes the value at the given key. Returns whether it succeeded. Example:
 ```lua
 local store = game:GetService("DataStoreService"):GetDataStore("PlayerData")
 
@@ -44,8 +41,7 @@ end
 ```
 
 ### `Disconnect(): nil`
-Disconnects the DataStore, releasing it so it is no longer kept in memory. Do not
-call any further methods on the DataStore after disconnecting it. Example:
+Releases the DataStore from memory. Do not use it afterwards. Example:
 ```lua
 local store = game:GetService("DataStoreService"):GetDataStore("PlayerData")
 

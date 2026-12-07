@@ -12,22 +12,16 @@ icon: "table-cells-large"
   This is an abstract class.
 </Warning>
 
-UiView adds background, corner radius and border styling on top of
-[UiInstance](/abstract-classes/uiinstance). UI classes such as
-[UiPanel](/classes/uipanel), [UiLabel](/classes/uilabel),
-[UiButton](/abstract-classes/uibutton) and
-[UiTextInput](/classes/uitextinput)
-inherit from it.
+Adds background, corner and border styling to
+[UiInstance](/abstract-classes/uiinstance).
 
 ## Properties
 ### `BackgroundColor: Color3`
 The background color of the view.
 
 ### `BackgroundTransparency: number`
-How see-through the background is, from `0` (fully opaque) to `1` (fully
-invisible). Values outside that range are clamped. Unlike
-[Transparency](/abstract-classes/uiinstance#transparency-number), it only
-affects the background, not the border, text or children. Example:
+How see-through the background is, from `0` (opaque) to `1` (invisible). Clamped
+to that range. Does not affect the border, text or children. Example:
 ```lua
 script.Parent.BackgroundTransparency = 0.5
 ```
@@ -36,8 +30,8 @@ script.Parent.BackgroundTransparency = 0.5
 <Warning iconType="regular">
   This property is deprecated. Use `BackgroundTransparency` instead.
 </Warning>
-Whether the background is fully transparent. Setting it to `true` is the same
-as setting `BackgroundTransparency` to `1`, and `false` is the same as `0`.
+Whether `BackgroundTransparency` is `1`. Setting it to `false` sets
+`BackgroundTransparency` to `0`.
 
 ### `CornerRadiusTopLeft: number`
 The corner radius of the top-left corner.

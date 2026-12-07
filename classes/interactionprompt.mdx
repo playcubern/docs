@@ -8,20 +8,17 @@ icon: "hand-pointer"
   InteractionPrompt inherits Instance.
 </Note>
 
-An InteractionPrompt shows an on-screen prompt above an object when a player
-gets close to it, for example "Press E to Open Door". The player triggers it by
-pressing the prompt's key, holding the key for a set time, or tapping the
-prompt on touch devices.
+Shows an on-screen prompt, such as "Press E to Open Door", when a player is near
+its parent. Players trigger it by pressing or holding a key, or by tapping it on
+touch devices.
 
-Parent an InteractionPrompt to a [Part](/classes/part), [Model](/classes/model)
-or other [DynamicInstance](/abstract-classes/dynamicinstance). The prompt is
-placed at the center of its parent, and distance is measured from the player's
-character to the closest point on the parent's bounding box.
+Parent it to a [Part](/classes/part), [Model](/classes/model) or other
+[DynamicInstance](/abstract-classes/dynamicinstance).
 
-If several prompts that use the same `KeyboardKeyCode` are in range, only the
-closest one is shown.
+If several prompts with the same `KeyboardKeyCode` are in range, only the
+closest is shown.
 
-To handle every prompt in the game from one place, use the
+To handle every prompt from one script, use
 [InteractionPromptService](/services/interactionpromptservice).
 
 Example:
@@ -38,12 +35,11 @@ end)
 
 ## Properties
 ### `ActionText: string`
-The text that describes the action, such as `"Open"` or `"Pick up"`. Defaults
-to `"Interact"`.
+The action text, such as `"Open"`. Defaults to `"Interact"`.
 
 ### `ObjectText: string`
-The text that names the object being interacted with, such as `"Door"`. Defaults
-to an empty string, which hides it.
+The name of the object, such as `"Door"`. Hidden when empty, which is the
+default.
 
 ### `KeyboardKeyCode: KeyCode`
 The keyboard key that triggers the prompt. Defaults to `Enum.KeyCode.E`. See
@@ -57,21 +53,19 @@ The gamepad button that triggers the prompt. Defaults to
 `Enum.KeyCode.ButtonX`. See [KeyCode](/enums/keycode).
 
 ### `HoldDuration: number`
-How long, in seconds, the player has to hold the key to trigger the prompt.
-When `0`, the prompt triggers as soon as the key is pressed. Defaults to `0`.
-Must be greater than or equal to `0`. Example:
+How long, in seconds, the key must be held. `0` triggers on press. Must be `0`
+or greater. Defaults to `0`. Example:
 ```lua
 script.Parent.HoldDuration = 1.5
 ```
 
 ### `MaxActivationDistance: number`
-The maximum distance, in studs, a player's character can be from the parent
-object for the prompt to be shown and triggered. Defaults to `10`. Must be
-greater than or equal to `0`.
+How close, in studs, a player's character must be to the parent. Must be `0` or
+greater. Defaults to `10`.
 
 ### `RequiresLineOfSight: boolean`
-When `true`, the prompt is only shown if nothing blocks the view between the
-player's character and the parent object. Defaults to `true`.
+Whether the prompt is hidden when something blocks the view between the
+character and the parent. Defaults to `true`.
 
 ### `Enabled: boolean`
 Whether the prompt can be shown and triggered. Defaults to `true`. Example:
@@ -80,8 +74,7 @@ script.Parent.Enabled = false
 ```
 
 ### `UiOffset: Vector2`
-An offset, in pixels, applied to the prompt's on-screen position. Defaults to
-`Vector2.zero`. Example:
+The prompt's on-screen offset, in pixels. Defaults to `Vector2.zero`. Example:
 ```lua
 script.Parent.UiOffset = Vector2.new(0, -50)
 ```
@@ -93,9 +86,8 @@ script.Parent.UiOffset = Vector2.new(0, -50)
 <Note iconType="regular">
   Only fires on the server.
 </Note>
-Fired when a player triggers the prompt: when they press the key, or, if
-`HoldDuration` is greater than `0`, once they have held it long enough. Passes
-the [Player](/classes/player) who triggered it. Example:
+Fired when a player triggers the prompt, after the hold if `HoldDuration` is
+greater than `0`. Example:
 ```lua
 script.Parent.Triggered:Connect(function(player)
     print(player.Username .. " triggered the prompt")
@@ -106,15 +98,14 @@ end)
 <Note iconType="regular">
   Only fires on the server.
 </Note>
-Fired when a player releases the key after triggering the prompt. Passes the
-[Player](/classes/player).
+Fired when a player releases the key after triggering the prompt.
 
 ### `HoldBegan: Event<Player>`
 <Note iconType="regular">
   Only fires on the server.
 </Note>
 Fired when a player starts holding the key. Only fires when `HoldDuration` is
-greater than `0`. Passes the [Player](/classes/player). Example:
+greater than `0`. Example:
 ```lua
 script.Parent.HoldBegan:Connect(function(player)
     print(player.Username .. " started holding")
@@ -126,7 +117,6 @@ end)
   Only fires on the server.
 </Note>
 Fired when a player stops holding the key, whether or not the hold finished.
-Passes the [Player](/classes/player).
 
 ### `PromptShown: Event`
 <Note iconType="regular">

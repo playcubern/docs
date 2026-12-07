@@ -8,15 +8,11 @@ icon: "person"
   Character inherits DynamicInstance.
 </Note>
 
-Represents a [Player](/classes/player)'s or [Npc](/classes/npc)'s avatar in
-the 3D world. It controls the appearance of the avatar, including which body
-parts and accessories are worn, and how it moves. Access it through a player's
-[`Character`](/classes/player) property or an Npc's `Character` property.
+The avatar of a [Player](/classes/player) or [Npc](/classes/npc), accessed
+through their `Character` property.
 
-Each body part is a [BodyPart](/classes/bodypart) child of the character, named
-`Head`, `Torso`, `LeftArm`, `RightArm`, `LeftLeg` and `RightLeg`. Change a body
-part's color through its `Color` property. In addition to everything inherited from
-[DynamicInstance](/abstract-classes/dynamicinstance), it has the following members.
+Its [BodyPart](/classes/bodypart) children are `Head`, `Torso`, `LeftArm`,
+`RightArm`, `LeftLeg` and `RightLeg`.
 
 ## Properties
 ### `Health: number`
@@ -45,17 +41,15 @@ game.Players.LocalPlayer.Character.JumpPower = 75
 ```
 
 ### `State: CharacterState`
-The character's current state. See the [CharacterState](/enums/characterstate) enum for the available values.
+The character's current state. See [CharacterState](/enums/characterstate).
 
 ### `MoveDirection: Vector3`
-The direction the character is currently walking in, whether from player input
-or from `Move` and `MoveTo`. It is `Vector3.new(0, 0, 0)` while standing still.
-This property is read-only.
+The direction the character is walking in, or zero while standing still. This
+property is read-only.
 
 ### `AnimationState: number`
-The animation the character is currently playing: `0` for idle, `1` for walking
-and `2` for jumping. It is used internally to replicate animations and is
-hidden from the properties panel.
+The current animation: `0` for idle, `1` for walking and `2` for jumping. Used
+internally for replication.
 
 ### `HeadId: number`
 The identifier of the head worn by the character.
@@ -95,10 +89,9 @@ The identifier of the character's fourth hat accessory.
 </Note>
 
 ### `Move(direction: Vector3): ()`
-Makes the character walk in the given direction until told otherwise. Only the
-horizontal (`X` and `Z`) part of the direction is used, and directions longer
-than `1` are normalized. Pass `Vector3.new(0, 0, 0)` to stop. Cancels any
-`MoveTo` in progress. Example:
+Walks in the given direction until told otherwise. The `Y` axis is ignored, and
+directions longer than `1` are normalized. Pass `Vector3.zero` to stop. Cancels
+any `MoveTo` in progress. Example:
 ```lua
 local character = workspace.Npc.Character
 
@@ -108,10 +101,10 @@ character:Move(Vector3.new(0, 0, 0))
 ```
 
 ### `MoveTo(position: Vector3): ()`
-Makes the character walk towards the given position. `MoveToFinished` fires
-with `true` once it gets within half a stud of it horizontally, or with `false`
-if it doesn't arrive within 8 seconds, is interrupted by another `Move` or
-`MoveTo`, or can't be moved. Example:
+Walks towards the given position. `MoveToFinished` fires with `true` within half
+a stud of it horizontally, or `false` if the character can't move, is
+interrupted by another `Move` or `MoveTo`, or takes longer than 8 seconds.
+Example:
 ```lua
 local character = workspace.Npc.Character
 
@@ -129,7 +122,7 @@ Makes the character jump.
 
 ## Events
 ### `HealthChanged: Event`
-Fired whenever the character's `Health` changes. Example:
+Fired when the character's `Health` changes. Example:
 ```lua
 game.Players.LocalPlayer.Character.HealthChanged:Connect(function(health)
     print("Health is now", health)
@@ -137,11 +130,10 @@ end)
 ```
 
 ### `MaximumHealthChanged: Event`
-Fired whenever the character's `MaxHealth` changes.
+Fired when the character's `MaxHealth` changes.
 
 ### `AppearanceChanged: Event`
-Fired whenever any of the character's appearance properties change, such as its
-worn body parts, accessories or body part colors.
+Fired when the character's body parts, accessories or colors change.
 
 ### `Died: Event`
 Fired when the character's `Health` reaches `0` and it dies. Example:
@@ -152,11 +144,10 @@ end)
 ```
 
 ### `MoveToFinished: Event<boolean>`
-Fired when a `MoveTo` ends. Passes `true` if the character reached the target,
-or `false` if it timed out or was interrupted.
+Fired when a `MoveTo` ends. Passes whether the character reached the target.
 
 ### `StateChanged: Event<CharacterState>`
-Fired whenever the character's `State` changes. Passes the new
+Fired when the character's `State` changes. Passes the new
 [CharacterState](/enums/characterstate). Example:
 ```lua
 game.Players.LocalPlayer.Character.StateChanged:Connect(function(state: CharacterState)

@@ -8,7 +8,7 @@ icon: "bolt"
   Environment inherits Instance.
 </Note>
 
-The Environment service controls global lighting and atmosphere of the world.
+Controls the lighting and atmosphere of the world.
 
 ## Properties
 ### `GlobalShadows: boolean`
@@ -53,16 +53,13 @@ The distance from the camera at which fog begins.
 The distance from the camera at which fog reaches full density.
 
 ### `FogDensity: number`
-How thick the fog is. Higher values make the fog more opaque. Must be `0` or
-greater. The value applies to whichever `FogMode` is currently active.
+How thick the fog is. Must be `0` or greater.
 
 ### `Saturation: number`
 The color saturation applied to the whole scene.
 
 ### `ActiveSkybox: Skybox`
-The [Skybox](/classes/skybox) currently used to render the sky. Changes to the
-skybox, such as setting its `SkyPreset`, are applied to the sky right away.
-Example:
+The [Skybox](/classes/skybox) used to render the sky. Example:
 ```lua
 local environment = game:GetService("Environment")
 environment.ActiveSkybox.SkyPreset = Enum.SkyPreset.Night

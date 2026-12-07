@@ -4,12 +4,12 @@ description: "EventConnection"
 icon: "link"
 ---
 
-An `EventConnection` represents a callback connected to an [Event](/types/event).
-It is returned by `Connect` and `Once` and is used to stop listening.
+A callback connected to an [Event](/types/event), returned by `Connect` and
+`Once`.
 
 ## Methods
 ### `Disconnect(): ()`
-Disconnects the callback so it is no longer called when the event fires. Example:
+Stops the callback from being called. Example:
 ```lua
 local connection = script.Parent.MouseEnter:Connect(function()
     print("Mouse entered")

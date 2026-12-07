@@ -4,11 +4,7 @@ description: "KeyCode"
 icon: "keyboard"
 ---
 
-The `KeyCode` enum identifies a key on the keyboard. Each value is an
-[EnumItem](/types/enumitem) accessed through `Enum.KeyCode`. It is used by
-[InputService's](/services/inputservice) `IsKeyDown`, `GetStringForKeyCode` and
-`GetKeyCodeFromString` methods, and by [InputObject's](/types/inputobject)
-`KeyCode` property.
+The `KeyCode` enum identifies a keyboard key or gamepad control.
 
 ## Values
 
@@ -46,10 +42,9 @@ The `KeyCode` enum identifies a key on the keyboard. Each value is an
 `ButtonPaddle1`, `ButtonPaddle2`, `ButtonPaddle3`, `ButtonPaddle4`,
 `ButtonTouchpad`, `Thumbstick1`, `Thumbstick2`
 
-Gamepad values appear on [InputObjects](/types/inputobject) whose `InputType`
-is `Enum.InputType.Gamepad`. `ButtonL2` and `ButtonR2` are the analog triggers,
-and `Thumbstick1` and `Thumbstick2` are the left and right sticks; for these,
-read the input's `Value` rather than its `State`.
+`ButtonL2` and `ButtonR2` are the analog triggers, and `Thumbstick1` and
+`Thumbstick2` are the left and right sticks. For these, read the
+[InputObject's](/types/inputobject) `Value` rather than its `State`.
 
 Every value above is accessed as `Enum.KeyCode.<Name>`, for example
 `Enum.KeyCode.Space`.

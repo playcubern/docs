@@ -28,23 +28,20 @@ local size = UDim2.new(0.5, 0, 0, 100) -- half the parent's width, 100 pixels ta
 
 ## Operators
 ### Addition: `+`
-Adds two UDim2 values together.
-Each component (X.Scale, X.Offset, Y.Scale, Y.Offset) is added separately.
-Then returns the final sum.
+Adds each component.
 
-Do remember the Scale component is **clamped** from 0 to 1.0.
+`Scale` is clamped between `0` and `1`.
 
 ---
 
 ### Subtraction: `-`
-Subtracts each component of the second UDim2 from the first and returns the resulting UDim2.
+Subtracts each component.
 
-Do remember the Scale component is **clamped** from 0 to 1.0.
+`Scale` is clamped between `0` and `1`.
 
 ---
 
 ### Unary Minus: `-`
-Negates the UDim2, returning a new value where each component (X.Scale, X.Offset, Y.Scale, Y.Offset) is multiplied by -1.
-This effectively inverts the direction or sign of the UDim2 without modifying the original value.
+Negates each component.
 
-Do remember the Scale component is **clamped** from 0 to 1.0.
+`Scale` is clamped between `0` and `1`.

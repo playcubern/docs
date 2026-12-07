@@ -17,14 +17,11 @@ icon: "database"
 </Warning>
 
 The base class for instances that store a single value, such as
-[StringValue](/classes/stringvalue), [NumberValue](/classes/numbervalue),
-[BoolValue](/classes/boolvalue), [ColorValue](/classes/colorvalue),
-[Vector3Value](/classes/vector3value), [Vector2Value](/classes/vector2value)
-and [InstanceValue](/classes/instancevalue).
+[StringValue](/classes/stringvalue).
 
 ## Events
 ### `Changed: Event`
-Fired whenever the `Value` of the instance changes. Example:
+Fired when the `Value` of the instance changes. Example:
 ```lua
 script.Parent.Changed:Connect(function()
     print("Value changed")

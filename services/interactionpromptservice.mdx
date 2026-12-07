@@ -8,17 +8,15 @@ icon: "hand-pointer"
   InteractionPromptService inherits Instance.
 </Note>
 
-The InteractionPromptService fires events for every
-[InteractionPrompt](/classes/interactionprompt) in the game. Use it to handle
-all prompts from one script instead of connecting to each prompt one by one.
+Fires events for every [InteractionPrompt](/classes/interactionprompt) in the
+game, so one script can handle them all.
 
 ## Events
 ### `PromptTriggered: Event<InteractionPrompt, Player>`
 <Note iconType="regular">
   Only fires on the server.
 </Note>
-Fired when a player triggers any prompt. Passes the prompt and the
-[Player](/classes/player) who triggered it. Example:
+Fired when a player triggers any prompt. Example:
 ```lua
 local interactionPromptService = game:GetService("InteractionPromptService")
 
@@ -31,29 +29,26 @@ end)
 <Note iconType="regular">
   Only fires on the server.
 </Note>
-Fired when a player releases the key after triggering any prompt. Passes the
-prompt and the [Player](/classes/player).
+Fired when a player releases the key after triggering any prompt.
 
 ### `PromptHoldBegan: Event<InteractionPrompt, Player>`
 <Note iconType="regular">
   Only fires on the server.
 </Note>
 Fired when a player starts holding the key on any prompt whose `HoldDuration` is
-greater than `0`. Passes the prompt and the [Player](/classes/player).
+greater than `0`.
 
 ### `PromptHoldEnded: Event<InteractionPrompt, Player>`
 <Note iconType="regular">
   Only fires on the server.
 </Note>
-Fired when a player stops holding the key on any prompt. Passes the prompt and
-the [Player](/classes/player).
+Fired when a player stops holding the key on any prompt.
 
 ### `PromptShown: Event<InteractionPrompt>`
 <Note iconType="regular">
   Only fires on the client.
 </Note>
-Fired when any prompt appears on the local player's screen. Passes the prompt.
-Example:
+Fired when any prompt appears on the local player's screen. Example:
 ```lua
 local interactionPromptService = game:GetService("InteractionPromptService")
 
@@ -66,5 +61,4 @@ end)
 <Note iconType="regular">
   Only fires on the client.
 </Note>
-Fired when any prompt disappears from the local player's screen. Passes the
-prompt.
+Fired when any prompt disappears from the local player's screen.

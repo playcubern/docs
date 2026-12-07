@@ -8,7 +8,7 @@ icon: "play"
   RunService inherits Instance.
 </Note>
 
-The RunService provides information about the run context (server or client) and exposes the per-frame events used to run code in step with the game loop.
+Provides per-frame events and information about where code is running.
 
 ## Methods
 ### `IsServer(): boolean`
@@ -32,7 +32,8 @@ Returns true if the game is running on a mobile device.
 
 ## Events
 ### `PreSimulation: Event<number>`
-Fired every frame before the physics simulation steps. Passes the time in seconds since the previous step (delta time). Example:
+Fired every frame before physics steps. Passes the delta time in seconds.
+Example:
 ```lua
 game:GetService("RunService").PreSimulation:Connect(function(deltaTime: number)
     print("Stepping physics, dt = " .. deltaTime)

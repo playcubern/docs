@@ -8,7 +8,7 @@ icon: "user"
   Player inherits Instance.
 </Note>
 
-Represents a player in the game. In addition to everything inherited from [Instance](/abstract-classes/instance), it has the following members.
+Represents a player in the game.
 
 ## Properties
 ### `Username: string`
@@ -25,7 +25,7 @@ The [Character](/classes/character) that represents the player's avatar in the
 3D world. Example:
 ```lua
 local character = game.Players.LocalPlayer.Character
-character.HeadColor = Color3.fromHex("#ff0000")
+character.Head.Color = Color3.fromHex("#ff0000")
 ```
 
 ### `PlayerGui: PlayerGui`

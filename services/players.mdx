@@ -18,8 +18,8 @@ The [Player](/classes/player) that owns the local client.
 The number of [Player](/classes/player) instances currently in the game.
 
 ### `RespawnTime: number`
-How long, in seconds, a player waits after their character dies before it
-respawns. Defaults to `3`. Example:
+How long, in seconds, a player waits to respawn after dying. Defaults to `3`.
+Example:
 ```lua
 game:GetService("Players").RespawnTime = 5
 ```
@@ -43,7 +43,8 @@ Returns the [Player](/classes/player) that owns the given
 
 ## Events
 ### `PlayerAdded: Event<Player>`
-Fired whenever a [Player](/classes/player) joins the game. Passes the player that joined. Example:
+Fired when a [Player](/classes/player) joins the game. Passes the player that
+joined. Example:
 ```lua
 game.Players.PlayerAdded:Connect(function(player: Player)
     print(player.Name .. " joined the game")
@@ -51,7 +52,8 @@ end)
 ```
 
 ### `PlayerRemoved: Event<Player>`
-Fired whenever a [Player](/classes/player) leaves the game. Passes the player that left. Example:
+Fired when a [Player](/classes/player) leaves the game. Passes the player that
+left. Example:
 ```lua
 game.Players.PlayerRemoved:Connect(function(player: Player)
     print(player.Name .. " left the game")

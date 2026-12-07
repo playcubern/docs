@@ -8,13 +8,11 @@ icon: "tags"
   CollectionService inherits Instance.
 </Note>
 
-The CollectionService lets you find and track instances by their tags. Tags are
-added and removed with [`Instance:AddTag`](/abstract-classes/instance) and
-[`Instance:RemoveTag`](/abstract-classes/instance).
+Finds and tracks instances by their [tags](/abstract-classes/instance).
 
 ## Methods
 ### `GetTagged(tag: string): { Instance }`
-Returns every instance that currently has the given tag. Example:
+Returns every instance with the given tag. Example:
 ```lua
 local collectionService = game:GetService("CollectionService")
 
@@ -26,8 +24,8 @@ end
 ```
 
 ### `GetInstanceAddedSignal(tag: string): Event<Instance>`
-Returns an [Event](/types/event) that fires whenever the given tag is added to
-an instance. Passes the instance that was tagged. Example:
+Returns an [Event](/types/event) that fires with the instance when the tag is
+added to one. Example:
 ```lua
 local collectionService = game:GetService("CollectionService")
 
@@ -37,8 +35,8 @@ end)
 ```
 
 ### `GetInstanceRemovedSignal(tag: string): Event<Instance>`
-Returns an [Event](/types/event) that fires whenever the given tag is removed
-from an instance. Passes the instance that was untagged. Example:
+Returns an [Event](/types/event) that fires with the instance when the tag is
+removed from one. Example:
 ```lua
 local collectionService = game:GetService("CollectionService")
 

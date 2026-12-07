@@ -4,27 +4,23 @@ description: "InputObject"
 icon: "hand-pointer"
 ---
 
-An `InputObject` describes a single input from the player, such as a key press,
-mouse movement, touch or gamepad button. It is passed to
-[InputService's](/services/inputservice) `InputBegan`, `InputChanged` and
-`InputEnded` events. Its properties are read-only.
+Describes a player input. Passed to [InputService's](/services/inputservice)
+input events. Its properties are read-only.
 
 ## Properties
 ### `InputType: InputType`
-What kind of device produced the input. See the [InputType](/enums/inputtype)
-enum.
+What kind of device produced the input. See [InputType](/enums/inputtype).
 
 ### `State: InputState`
-Which stage of the input this is. See the [InputState](/enums/inputstate) enum.
+Which stage of the input this is. See [InputState](/enums/inputstate).
 
 ### `KeyCode: KeyCode`
 The key or gamepad control used, for `Keyboard` and `Gamepad` inputs. It is
-`Enum.KeyCode.Unknown` for other input types. See the [KeyCode](/enums/keycode)
-enum.
+`Enum.KeyCode.Unknown` for other input types. See [KeyCode](/enums/keycode).
 
 ### `MouseButton: MouseButton`
-The mouse button used, for `MouseButton` inputs. See the
-[MouseButton](/enums/mousebutton) enum.
+The mouse button used, for `MouseButton` inputs. See
+[MouseButton](/enums/mousebutton).
 
 ### `Position: Vector2`
 The screen position of the input, for mouse and touch inputs.
@@ -43,8 +39,7 @@ The analog value of the input:
 - Other gamepad buttons: `X` is `1` while pressed and `0` when released.
 
 ### `TouchId: number`
-Identifies the finger for `Touch` inputs, so several fingers on the screen at
-once can be told apart.
+Identifies the finger, for `Touch` inputs.
 
 ### `GamepadIndex: number`
 Which gamepad produced the input, starting at `1`, for `Gamepad` inputs.

@@ -4,27 +4,21 @@ description: "InputState"
 icon: "toggle-on"
 ---
 
-The `InputState` enum describes which stage of an input an
-[InputObject](/types/inputobject) represents. Each value is an
-[EnumItem](/types/enumitem) accessed through `Enum.InputState`. It also decides
-which [InputService](/services/inputservice) event fires: `Begin` fires
-`InputBegan`, `Change` fires `InputChanged`, and `End` and `Cancel` fire
-`InputEnded`.
+The stage of an [InputObject](/types/inputobject). `Begin` fires `InputBegan`,
+`Change` fires `InputChanged`, and `End` and `Cancel` fire `InputEnded`.
 
 ## Values
 ### `Enum.InputState.Begin`
-The input started, such as a key, button or finger being pressed down.
+The input was pressed.
 
 ### `Enum.InputState.Change`
-An ongoing input changed, such as the mouse moving, the wheel scrolling, a
-finger dragging, a thumbstick or trigger moving, or a held key repeating.
+The input moved or changed, or a held key repeated.
 
 ### `Enum.InputState.End`
-The input ended, such as a key, button or finger being released.
+The input was released.
 
 ### `Enum.InputState.Cancel`
-The input was interrupted before it could end normally, such as a touch being
-cancelled by the system.
+The input was interrupted, such as by the system cancelling a touch.
 
 ---
 

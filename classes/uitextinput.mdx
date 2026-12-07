@@ -37,12 +37,13 @@ Whether the user can edit the text.
 The maximum number of characters allowed in the input.
 
 ### `HorizontalAlignment: HorizontalAlignment`
-The horizontal alignment of the text. See the [HorizontalAlignment](/enums/horizontalalignment) enum for the available values.
+The horizontal alignment of the text. See
+[HorizontalAlignment](/enums/horizontalalignment).
 
 ---
 
 ## Events
-### `Submitted`
+### `Submitted: Event<string>`
 Fired when the user submits the input (for example by pressing Enter). Passes the current text. Example:
 ```lua
 script.Parent.Submitted:Connect(function(text: string)
@@ -50,8 +51,8 @@ script.Parent.Submitted:Connect(function(text: string)
 end)
 ```
 
-### `Changed`
-Fired whenever the text changes. Passes the new text. Example:
+### `Changed: Event<string>`
+Fired when the text changes. Passes the new text. Example:
 ```lua
 script.Parent.Changed:Connect(function(text: string)
     print("Changed: " .. text)

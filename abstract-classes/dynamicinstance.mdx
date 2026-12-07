@@ -21,8 +21,8 @@ icon: "rocket"
 The position of the instance in the world.
 
 ### `LocalPosition: Vector3`
-The position of the instance relative to its parent. If the parent is not a
-DynamicInstance, this is the same as `Position`. Example:
+The position relative to the parent. Same as `Position` if the parent is not a
+DynamicInstance. Example:
 ```lua
 -- Place the part 5 studs above its parent, wherever the parent is
 workspace.Model.Part.LocalPosition = Vector3.new(0, 5, 0)
@@ -38,27 +38,28 @@ The rotation of the instance in radians.
 The rotation of the instance in degrees.
 
 ### `LocalRotation: Vector3`
-The rotation of the instance in radians, relative to its parent. If the parent
-is not a DynamicInstance, this is the same as `Rotation`. Example:
+The rotation relative to the parent, in radians. Same as `Rotation` if the
+parent is not a DynamicInstance. Example:
 ```lua
 -- Turn the part 90 degrees around its parent's Y axis
 workspace.Model.Part.LocalRotation = Vector3.new(0, math.rad(90), 0)
 ```
 
 ### `Anchored: boolean`
-Whether the instance is anchored. Anchored instances are not affected by physics.
+Whether the instance is unaffected by physics.
 
 ### `CanCollide: boolean`
 Whether the instance can collide with other instances.
 
 ### `CanTouch: boolean`
-Whether the instance fires `Touched` and `TouchEnded` events when other instances touch it.
+Whether the instance fires `Touched` and `TouchEnded`.
 
 ---
 
 ## Events
 ### `Touched: Event<DynamicInstance>`
-Fired whenever another DynamicInstance begins touching this instance. Passes the instance that started the touch. Example:
+Fired when another DynamicInstance starts touching this one. Passes the other
+instance. Example:
 ```lua
 workspace.Part.Touched:Connect(function(other: DynamicInstance)
     print(other.Name .. " touched the part")
@@ -66,7 +67,8 @@ end)
 ```
 
 ### `TouchEnded: Event<DynamicInstance>`
-Fired whenever another DynamicInstance stops touching this instance. Passes the instance that stopped touching.
+Fired when another DynamicInstance stops touching this one. Passes the other
+instance.
 
 ---
 

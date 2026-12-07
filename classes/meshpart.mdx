@@ -8,21 +8,18 @@ icon: "shapes"
   MeshPart inherits DynamicInstance.
 </Note>
 
-A part whose visible shape comes from a custom mesh instead of a primitive
-[PartShape](/enums/partshape). In addition to everything inherited from
-[DynamicInstance](/abstract-classes/dynamicinstance), it has the following members.
+A part that displays a custom mesh.
 
 ## Properties
 ### `MeshId: number`
-The id of the mesh to display. Setting it loads the mesh and replaces the
-current one. Values of `0` or lower leave the current mesh as it is. Example:
+The id of the mesh to display. Values of `0` or lower keep the current mesh.
+Example:
 ```lua
 script.Parent.MeshId = 1234
 ```
 
 ### `TextureId: number`
-The id of the texture applied to the mesh. Set it to `0` to remove the texture.
-Example:
+The id of the texture applied to the mesh. `0` removes it. Example:
 ```lua
 script.Parent.TextureId = 5678
 ```
@@ -34,8 +31,15 @@ script.Parent.Color = Color3.fromHex("#ff8800")
 ```
 
 ### `Transparency: number`
-How see-through the mesh is, from `0` (fully opaque) to `1` (fully invisible).
-Values outside that range are clamped. Example:
+How see-through the mesh is, from `0` (opaque) to `1` (invisible). Clamped to
+that range. Example:
 ```lua
 script.Parent.Transparency = 0.5
+```
+
+### `Glow: number`
+How strongly the mesh glows in its own color, from `0` (no glow) to `1`. Clamped to
+that range. Defaults to `0`. Example:
+```lua
+script.Parent.Glow = 0.5
 ```

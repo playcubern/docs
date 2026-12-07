@@ -8,17 +8,13 @@ icon: "robot"
   Npc inherits DynamicInstance.
 </Note>
 
-A non-player character: a figure in the world that is driven by scripts rather
-than by a player. Use it for shopkeepers, guards, enemies, pets or anything else
-that should walk, jump and react on its own.
+A non-player character driven by scripts, such as a shopkeeper, enemy or pet.
 
-Every Npc holds a [Character](/classes/character), the same kind of body a
-player has. The Character is what appears in the world: it has health, an
-appearance and physics, and it moves when you call its `Move`, `MoveTo` and
-`Jump` methods. The Npc itself is the container you place, find and script.
+Its body is a [Character](/classes/character), which you move with `Move`,
+`MoveTo` and `Jump`.
 
-An Npc's character is simulated on the server, or on the client if the Npc was
-created there, so movement calls only take effect on that side.
+Movement calls only work on the server, or on the client if the Npc was created
+there.
 
 ```lua
 local npc = workspace.Npc
@@ -34,17 +30,13 @@ character.MoveToFinished:Connect(function(reached: boolean)
 end)
 ```
 
-The Npc's `Position`, `Rotation` and `Scale` are those of its Character, so
-setting them teleports or resizes the Character. The Npc itself is always
-anchored and never collides or fires touch events; its Character handles
-physics and collisions instead. In addition to everything inherited from
-[DynamicInstance](/abstract-classes/dynamicinstance), it has the following
-members.
+Setting the Npc's `Position`, `Rotation` or `Scale` moves or resizes its
+Character. The Npc itself is always anchored and never collides or fires touch
+events; its Character does.
 
 ## Properties
 ### `Character: Character`
-The [Character](/classes/character) that makes up the Npc's body. This property
-is read-only. Example:
+The Npc's body. This property is read-only. Example:
 ```lua
 local npc = workspace.Npc
 
@@ -53,9 +45,8 @@ npc.Character:MoveTo(Vector3.new(20, 0, 20))
 ```
 
 ### `HeadTracking: boolean`
-Whether the Npc's head turns to look at a target. When `true`, the head follows
-`HeadTrackingTarget` if it is set, otherwise the nearest player within
-`HeadTrackingRange`. Defaults to `false`. Example:
+Whether the Npc's head follows `HeadTrackingTarget`, or the nearest player
+within `HeadTrackingRange` if no target is set. Defaults to `false`. Example:
 ```lua
 local npc = workspace.Npc
 
@@ -64,14 +55,12 @@ npc.HeadTrackingRange = 20
 ```
 
 ### `HeadTrackingRange: number`
-How close, in studs, a player has to be for the Npc to look at them when
-`HeadTracking` is enabled and no `HeadTrackingTarget` is set. Must be `0` or
-greater. Defaults to `10`.
+How close, in studs, a player must be for the Npc to look at them. Must be `0`
+or greater. Defaults to `10`.
 
 ### `HeadTrackingTarget: DynamicInstance?`
-A specific object for the Npc to look at while `HeadTracking` is enabled. When
-it is a [Character](/classes/character) or another Npc, the Npc looks at its
-head. Set it to `nil` to go back to looking at the nearest player. Example:
+The object to look at while `HeadTracking` is enabled. Characters and Npcs are
+looked at by the head. Set to `nil` to look at the nearest player. Example:
 ```lua
 local npc = workspace.Npc
 

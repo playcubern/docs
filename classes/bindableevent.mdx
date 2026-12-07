@@ -8,15 +8,12 @@ icon: "share-nodes"
   BindableEvent inherits Instance.
 </Note>
 
-A BindableEvent lets you send messages between scripts running in the same
-context. Unlike a [RemoteEvent](/classes/remoteevent), it does not cross the
-server/client boundary — it is used purely for communication on the same
-machine. Call `Fire` to raise the event and connect to `Event` to listen for it.
+Sends messages between scripts on the same side. To cross between server and
+client, use a [RemoteEvent](/classes/remoteevent).
 
 ## Methods
 ### `Fire(...: any): nil`
-Fires the `Event`, passing any arguments along to every connected listener.
-Example:
+Fires `Event` with the given arguments. Example:
 ```lua
 script.Parent:Fire("hello", 123)
 ```
@@ -24,9 +21,8 @@ script.Parent:Fire("hello", 123)
 ---
 
 ## Events
-### `Event: Event`
-Fired whenever `Fire` is called on this instance. Passes along any arguments
-that were given to `Fire`. Example:
+### `Event: Event<...any>`
+Fired when `Fire` is called. Passes its arguments. Example:
 ```lua
 script.Parent.Event:Connect(function(...)
     print("Event fired with:", ...)

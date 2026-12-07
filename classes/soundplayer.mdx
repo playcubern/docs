@@ -8,15 +8,13 @@ icon: "volume-high"
   SoundPlayer inherits DynamicInstance.
 </Note>
 
-A SoundPlayer plays a sound in the 3D world. Its volume falls off with distance
-from its position, so parent it to the object the sound should come from.
+Plays a sound in the 3D world that gets quieter with distance.
 
 ## Properties
 ### `SoundId: number`
-The id of the sound to play. Setting it starts loading the sound, and
-[Loaded](#loaded-event) fires once it is ready. Set it to `0` to clear the
-sound. Must be `0` or greater, and cannot be changed while a sound is still
-loading. Example:
+The id of the sound to play. `0` clears it. Must be `0` or greater, and cannot
+be changed while a sound is loading. [Loaded](#loaded-event) fires once it is
+ready. Example:
 ```lua
 script.Parent.SoundId = 1234
 ```
@@ -28,29 +26,25 @@ script.Parent.Volume = 0.5
 ```
 
 ### `Playing: boolean`
-Whether the sound is currently playing. Set it to `true` to start playback and
-`false` to stop it. Example:
+Whether the sound is playing. Set it to start or stop playback. Example:
 ```lua
 script.Parent.Playing = true
 ```
 
 ### `Looped: boolean`
-Whether the sound restarts from the beginning when it reaches the end. Example:
+Whether the sound loops. Example:
 ```lua
 script.Parent.Looped = true
 ```
 
 ### `AutoPlay: boolean`
-Whether the sound starts playing on its own as soon as it finishes loading.
-Example:
+Whether the sound plays as soon as it loads. Example:
 ```lua
 script.Parent.AutoPlay = true
 ```
 
 ### `Paused: boolean`
-Whether playback is paused. Unlike setting `Playing` to `false`, pausing keeps
-the current position in the sound, so setting it back to `false` resumes from
-where it stopped. Example:
+Whether playback is paused. Unpausing resumes from the same position. Example:
 ```lua
 script.Parent.Paused = true
 ```
@@ -63,16 +57,14 @@ script.Parent.MaxDistance = 50
 ```
 
 ### `PlaybackSpeed: number`
-The speed the sound plays at, where `1` is normal speed. Higher values play the
-sound faster and at a higher pitch. Example:
+The playback speed, where `1` is normal. Also changes the pitch. Example:
 ```lua
 script.Parent.PlaybackSpeed = 1.5
 ```
 
 ### `AttenuationModel: AttenuationModel`
-How the sound's volume falls off with distance. See the
-[AttenuationModel](/enums/attenuationmodel) enum for the available values.
-Example:
+How the sound's volume falls off with distance. See
+[AttenuationModel](/enums/attenuationmodel). Example:
 ```lua
 script.Parent.AttenuationModel = Enum.AttenuationModel.InverseSquareDistance
 ```
@@ -81,8 +73,7 @@ script.Parent.AttenuationModel = Enum.AttenuationModel.InverseSquareDistance
 
 ## Events
 ### `Loaded: Event`
-Fired when the sound set by `SoundId` has finished loading and is ready to play.
-Example:
+Fired when the sound has loaded. Example:
 ```lua
 script.Parent.Loaded:Connect(function()
     script.Parent.Playing = true

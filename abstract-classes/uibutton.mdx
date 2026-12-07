@@ -16,9 +16,8 @@ icon: "hand-pointer"
   This is an abstract class.
 </Warning>
 
-UiButton adds click events on top of [UiView](/abstract-classes/uiview).
-[UiTextButton](/classes/uitextbutton) and
-[UiImageButton](/classes/uiimagebutton) inherit from it.
+The base class of [UiTextButton](/classes/uitextbutton) and
+[UiImageButton](/classes/uiimagebutton).
 
 ## Events
 ### `MouseButton1Down: Event`
@@ -30,9 +29,8 @@ end)
 ```
 
 ### `Activated: Event`
-Fired when the button is clicked: the left mouse button is pressed on the
-button and then released while still over it. Releasing the mouse outside the
-button does not fire it. Example:
+Fired when the left mouse button is pressed and released over the button.
+Example:
 ```lua
 script.Parent.Activated:Connect(function()
     print("Button clicked")

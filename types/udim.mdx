@@ -30,11 +30,9 @@ local half = UDim.new(0.5, 0)
 
 ### Addition: `+`
 
-Adds two `UDim` values together.
-Each component (`Scale`, `Offset`) is added separately.
-Returns the resulting `UDim`.
+Adds each component.
 
-**Do remember:** The `Scale` component is **clamped** from 0 to 1.0.
+`Scale` is clamped between `0` and `1`.
 
 **Example:**
 
@@ -48,17 +46,14 @@ local c = a + b -- UDim(0.75, 5)
 
 ### Subtraction: `-`
 
-Subtracts the second `UDim` from the first.
-Each component (`Scale`, `Offset`) is subtracted separately.
-Returns the resulting `UDim`.
+Subtracts each component.
 
-**Do remember:** The `Scale` component is **clamped** from 0 to 1.0.
+`Scale` is clamped between `0` and `1`.
 
 ---
 
 ### Unary Minus: `-`
 
-Negates a `UDim`, returning a new value where each component (`Scale`, `Offset`) is multiplied by `-1`.
-This effectively inverts the direction or sign of the `UDim` without modifying the original value.
+Negates each component.
 
-**Do remember:** The `Scale` component is **clamped** from 0 to 1.0.
+`Scale` is clamped between `0` and `1`.

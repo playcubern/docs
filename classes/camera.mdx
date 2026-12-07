@@ -8,10 +8,8 @@ icon: "video"
   Camera inherits DynamicInstance.
 </Note>
 
-Controls how the 3D world is viewed. The active camera is accessed through the
-[Workspace](/services/workspace)'s [`CurrentCamera`](/services/workspace)
-property. In addition to everything inherited from
-[DynamicInstance](/abstract-classes/dynamicinstance), it has the following members.
+Controls how the 3D world is viewed. The active camera is
+[`workspace.CurrentCamera`](/services/workspace).
 
 ## Properties
 ### `Target: DynamicInstance`
@@ -21,15 +19,13 @@ workspace.CurrentCamera.Target = workspace.Part
 ```
 
 ### `CameraMode: CameraMode`
-How the camera is controlled. See the [CameraMode](/enums/cameramode) enum for
-the available values. Example:
+How the camera is controlled. See [CameraMode](/enums/cameramode). Example:
 ```lua
 workspace.CurrentCamera.CameraMode = Enum.CameraMode.Scriptable
 ```
 
 ### `FieldOfView: number`
-The camera's field of view, in degrees. Larger values show more of the world.
-Example:
+The camera's field of view, in degrees. Example:
 ```lua
 workspace.CurrentCamera.FieldOfView = 90
 ```

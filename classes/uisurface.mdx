@@ -8,14 +8,12 @@ icon: "chalkboard"
   UiSurface inherits DynamicInstance.
 </Note>
 
-A surface in the 3D world that renders UI. Any
-[UiInstance](/abstract-classes/uiinstance) parented to a `UiSurface` is drawn on
-its canvas.
+Renders its [UiInstance](/abstract-classes/uiinstance) children on a surface in
+the 3D world.
 
 ## Properties
 ### `CanvasSize: Vector2`
-The size of the surface's canvas in pixels. UI elements are positioned within
-this area. Example:
+The size of the surface's canvas, in pixels. Example:
 ```lua
 script.Parent.CanvasSize = Vector2.new(800, 600)
 ```
@@ -27,8 +25,8 @@ Whether the surface is affected by lighting.
 Whether the surface renders on both sides.
 
 ### `Billboard: BillboardMode`
-How the surface rotates to face the camera. See the
-[BillboardMode](/enums/billboardmode) enum for the available values.
+How the surface rotates to face the camera. See
+[BillboardMode](/enums/billboardmode).
 
 ### `Disabled: boolean`
 Whether the surface stops rendering its UI.

@@ -32,9 +32,8 @@ The parent of the instance inside the game.
 </Warning>
 
 ### `Archivable: boolean`
-Whether the instance can be cloned. When `false`, calling `Clone` on it returns
-`nil`, and it is skipped when one of its ancestors is cloned. Defaults to
-`true`. Example:
+Whether the instance can be cloned. When `false`, `Clone` returns `nil` and
+cloned ancestors skip it. Defaults to `true`. Example:
 ```lua
 workspace.Part.Archivable = false
 print(workspace.Part:Clone()) -- nil
@@ -64,8 +63,8 @@ part.Parent = workspace
 
 ## Methods
 ### `Clone(): Instance?`
-Clones the instance along with its descendants and returns it. Returns `nil` if
-`Archivable` is `false`. Example:
+Clones the instance and its descendants. Returns `nil` if `Archivable` is
+`false`. Example:
 ```lua
 local part = workspace.Part
 local newPart = part:Clone()
@@ -106,8 +105,7 @@ Works upward to find the first ancestor whose `ClassName` matches the given stri
 Works upward to find the first ancestor that inherits from the given class.
 
 ### `Destroy(): nil`
-Destroys the instance from the game. Do remember to NOT make use of any methods or properties after
-destroying an instance! Example:
+Destroys the instance. Do not use it afterwards. Example:
 ```lua
 local part = workspace.Part
 part:Destroy()
@@ -142,27 +140,27 @@ Sets the value of the attribute with the given name.
 Returns a table of all attributes on the instance keyed by name.
 
 ### `AddTag(tag: string): boolean`
-Adds the tag to the instance. Tags added from the server-side will replicate to all of the connected clients.
+Adds the tag to the instance. Replicates to clients when called on the server.
 Example:
 ```lua
 workspace.Part:AddTag("MyTag")
 ```
 
 ### `RemoveTag(tag: string): nil`
-Removes the tag from the instance, if found. Tags removed from the server-side will replicate to all of the connected clients.
-Example:
+Removes the tag from the instance. Replicates to clients when called on the
+server. Example:
 ```lua
 workspace.Part:RemoveTag("MyTag")
 ```
 
 ### `WaitForChild(name: string): Instance`
-Waits for the child with the given name. The script will yield until the instance is found. Example:
+Yields until the child with the given name exists, then returns it. Example:
 ```lua
 local exists = workspace:WaitForChild("Exists") -- yields until found, then returns
 ```
 
 ### `WaitForChild(name: string, timeout: number): Instance?`
-Waits for the child with the given name, yielding until it is found or the given timeout occurs.
+Yields until the child with the given name exists or `timeout` seconds pass.
 
 ### `GetChildren(): { Instance }`
 Returns a table containing all of the children instances of this instance.
@@ -186,7 +184,7 @@ workspace.Part:HasTag("MyTag")
 
 ## Events
 ### `ChildAdded: Event<Instance>`
-Fired whenever a new child is added to the instance. Example:
+Fired when a new child is added to the instance. Example:
 ```lua
 workspace.Part.ChildAdded:Connect(function(childAdded: Instance)
     print("Child added named: " .. childAdded.Name)
@@ -194,7 +192,7 @@ end)
 ```
 
 ### `ChildRemoved: Event<Instance>`
-Fired whenever a child is no longer a child of the instance. Example:
+Fired when a child is no longer a child of the instance. Example:
 ```lua
 workspace.Part.ChildRemoved:Connect(function(childRemoved: Instance)
     print("Child removed named: " .. childRemoved.Name)
@@ -202,16 +200,17 @@ end)
 ```
 
 ### `ChildrenCleared: Event`
-Fired whenever all children of the instance are cleared.
+Fired when all children of the instance are cleared.
 
-### `AncestryChanged: Event<Instance, Instance?>`
-Fired whenever the instance's ancestry changes. Passes the affected instance and its new parent.
+### `AncestryChanged: Event`
+Fired when the instance's `Parent` changes.
 
 ### `AttributeChanged: Event<string>`
-Fired whenever an attribute of the instance changes. Passes the name of the changed attribute.
+Fired when an attribute of the instance changes. Passes the name of the changed
+attribute.
 
 ### `PropertyChanged: Event<string, any>`
-Fired whenever a property of the instance changes. Example:
+Fired when a property of the instance changes. Example:
 ```lua
 workspace.Part.PropertyChanged:Connect(function(propertyName: string, newValue: any)
     print("Property changed: " .. propertyName)
@@ -219,4 +218,4 @@ end)
 ```
 
 ### `Destroying: Event`
-Fired whenever `Destroy()` is called on this instance.
+Fired when `Destroy()` is called on this instance.

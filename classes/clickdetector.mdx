@@ -8,21 +8,18 @@ icon: "arrow-pointer"
   ClickDetector inherits Instance.
 </Note>
 
-A ClickDetector lets you detect when a player clicks on or hovers over the object
-it is parented to. Place one inside a [Part](/classes/part) or other object and
-connect to its events to respond to mouse interaction.
+Detects when a player clicks or hovers over its parent, such as a
+[Part](/classes/part).
 
 ## Properties
 ### `MaxActivationDistance: number`
-The maximum distance, in studs, a player can be from the object to interact with
-it. Example:
+How close, in studs, a player must be to interact. Example:
 ```lua
 script.Parent.MaxActivationDistance = 32
 ```
 
 ### `Active: boolean`
-Whether the ClickDetector is currently active. When `false`, it will not fire any
-of its events. Example:
+Whether the ClickDetector fires its events. Example:
 ```lua
 script.Parent.Active = false
 ```
@@ -30,7 +27,7 @@ script.Parent.Active = false
 ---
 
 ## Events
-### `MouseHoverEnter: Event`
+### `MouseHoverEnter: Event<Player>`
 <Note iconType="regular">
   Only fires on the client.
 </Note>
@@ -41,7 +38,7 @@ script.Parent.MouseHoverEnter:Connect(function(player)
 end)
 ```
 
-### `MouseHoverLeave: Event`
+### `MouseHoverLeave: Event<Player>`
 <Note iconType="regular">
   Only fires on the client.
 </Note>
@@ -52,7 +49,7 @@ script.Parent.MouseHoverLeave:Connect(function(player)
 end)
 ```
 
-### `MouseClick: Event`
+### `MouseClick: Event<Player>`
 <Note iconType="regular">
   Only fires on the server.
 </Note>
@@ -63,7 +60,7 @@ script.Parent.MouseClick:Connect(function(player)
 end)
 ```
 
-### `RightMouseClick: Event`
+### `RightMouseClick: Event<Player>`
 <Note iconType="regular">
   Only fires on the server.
 </Note>

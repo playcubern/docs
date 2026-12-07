@@ -10,7 +10,7 @@ icon: "cube"
 
 ## Properties
 ### `Shape: PartShape`
-The shape of the part. See the [PartShape](/enums/partshape) enum for the available values. Example:
+The shape of the part. See [PartShape](/enums/partshape). Example:
 ```lua
 workspace.Part.Shape = Enum.PartShape.Sphere
 ```
@@ -20,13 +20,19 @@ The color of the part. Example:
 ```lua
 workspace.Part.Color = Color3.fromHex("#000000")
 ```
-This will set the color to be black.
 
 ### `Transparency: number`
-How see-through the part is, from `0` (fully opaque) to `1` (fully invisible).
-Values outside that range are clamped. Example:
+How see-through the part is, from `0` (opaque) to `1` (invisible). Clamped to
+that range. Example:
 ```lua
 workspace.Part.Transparency = 0.5
+```
+
+### `Glow: number`
+How strongly the part glows in its own color, from `0` (no glow) to `1`. Clamped to
+that range. Defaults to `0`. Example:
+```lua
+workspace.Part.Glow = 0.5
 ```
 
 ### `Visible: boolean`

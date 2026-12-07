@@ -8,23 +8,26 @@ icon: "tower-broadcast"
   UnreliableRemoteEvent inherits NetworkEvent.
 </Note>
 
-An UnreliableRemoteEvent works like a [RemoteEvent](/classes/remoteevent), but its messages are not guaranteed to arrive or to arrive in order. In exchange it has lower network overhead, making it a good fit for frequent, non-critical updates where losing the occasional message is acceptable — for example continuous position or effect updates.
+Like a [RemoteEvent](/classes/remoteevent), but messages can be lost or arrive
+out of order in exchange for lower overhead. Use it for frequent, non-critical
+updates.
 
 ## Methods
 ### `FireServer(...: any): boolean`
-Fires the `OnServerEvent` event on the server from a client, passing any arguments along. Example:
+Fires the `OnServerEvent` event on the server from a client. Example:
 ```lua
 script.Parent:FireServer("hello", 123)
 ```
 
 ### `FireClient(player: Player, ...: any): boolean`
-Fires the `OnClientEvent` event on the given [Player](/classes/player)'s client from the server, passing any arguments along. Example:
+Fires the `OnClientEvent` event on the given [Player](/classes/player)'s client
+from the server. Example:
 ```lua
 script.Parent:FireClient(player, "hello")
 ```
 
 ### `FireAllClients(...: any): boolean`
-Fires the `OnClientEvent` event on every connected client from the server, passing any arguments along.
+Fires the `OnClientEvent` event on every connected client from the server.
 
 ---
 
@@ -37,7 +40,7 @@ script.Parent.OnServerEvent:Connect(function(player: Player, ...)
 end)
 ```
 
-### `OnClientEvent: Event`
+### `OnClientEvent: Event<...any>`
 Fired on a client when the server calls `FireClient` or `FireAllClients`. Passes along any arguments sent by the server. Example:
 ```lua
 script.Parent.OnClientEvent:Connect(function(...)

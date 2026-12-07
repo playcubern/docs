@@ -8,9 +8,7 @@ icon: "sliders"
   The properties of TweenInfo are not mutable once created.
 </Warning>
 
-A `TweenInfo` describes how a [Tween](/classes/tween) plays: how long it takes,
-which easing curve it follows, and whether it repeats, reverses or waits before
-starting. It is passed to
+Describes how a [Tween](/classes/tween) plays. Passed to
 [TweenService:Create](/services/tweenservice).
 
 ## Properties
@@ -25,8 +23,8 @@ Which end of the tween the easing is applied to. See
 [EasingDirection](/enums/easingdirection).
 
 ### `RepeatCount: number`
-How many extra times the tween plays after the first time. `0` plays it once,
-and a negative value repeats it forever.
+How many times the tween repeats after the first play. Negative values repeat
+forever.
 
 ### `Reverses: boolean`
 Whether the tween plays backwards to its start value after reaching its goal.
