@@ -48,8 +48,22 @@ The direction the character is walking in, or zero while standing still. This
 property is read-only.
 
 ### `AnimationState: number`
-The current animation: `0` for idle, `1` for walking and `2` for jumping. Used
-internally for replication.
+The current animation: `0` for idle, `1` for walking, `2` for jumping and `3`
+for sitting. Used internally for replication.
+
+### `SeatPart: Seat?`
+<Note iconType="regular">
+  This property is read-only.
+</Note>
+The [Seat](/classes/seat) the character is sitting on, or `nil` if it isn't
+seated. Example:
+```lua
+local character = game.Players.LocalPlayer.Character
+
+if character.SeatPart then
+    print("Sitting on", character.SeatPart.Name)
+end
+```
 
 ### `HeadId: number`
 The identifier of the head worn by the character.
@@ -85,7 +99,9 @@ The identifier of the character's fourth hat accessory.
   `Move`, `MoveTo` and `Jump` only take effect where the character is simulated:
   on the client for the local player's character, and on the server for an
   [Npc](/classes/npc)'s character (or on the client for an Npc created there).
-  They are ignored while the character is dead or anchored.
+  They are ignored while the character is dead or anchored. While the
+  character is on a [Seat](/classes/seat), `Move` and `MoveTo` are ignored and
+  `Jump` makes it get up.
 </Note>
 
 ### `Move(direction: Vector3): ()`

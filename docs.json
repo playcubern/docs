@@ -137,6 +137,7 @@
               "classes/character",
               "classes/npc",
               "classes/spawnpoint",
+              "classes/seat",
               "classes/clickdetector",
               "classes/interactionprompt",
               "classes/camera"

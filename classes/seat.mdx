@@ -1,0 +1,81 @@
+---
+title: "Seat"
+description: "Seat"
+icon: "chair"
+---
+
+<Note iconType="regular">
+  Seat inherits Part.
+</Note>
+
+A [Part](/classes/part) that a [Character](/classes/character) can sit on.
+Characters sit down automatically when they touch an empty seat, and get up by
+jumping. A seated character sits on top of the seat, facing its front, and
+can't walk until it gets up.
+
+A character also leaves its seat when it dies or is removed, when the seat is
+destroyed or disabled, or when it sits on another seat.
+
+`seat:IsA("Part")` returns `true`.
+
+Example:
+```lua
+local seat = Instance.new("Seat")
+seat.Position = Vector3.new(0, 1, 0)
+seat.Anchored = true
+seat.Parent = workspace
+
+seat.OccupantChanged:Connect(function(character: Character?)
+    if character then
+        local player = game.Players:GetPlayerFromCharacter(character)
+        print(player.Username .. " sat down")
+    else
+        print("The seat is empty")
+    end
+end)
+```
+
+## Properties
+### `Occupant: Character?`
+<Note iconType="regular">
+  This property is read-only.
+</Note>
+The character sitting on the seat, or `nil` if it is empty.
+
+### `Disabled: boolean`
+Whether characters are prevented from sitting on the seat. Disabling a seat
+makes its occupant get up. Defaults to `false`. Example:
+```lua
+workspace.Seat.Disabled = true
+```
+
+---
+
+## Methods
+<Note iconType="regular">
+  On the client, `Sit` and `Leave` only work on the local player's character.
+  The server can seat or unseat any character, and only accepts a client's
+  request when its character is within 10 studs of the seat.
+</Note>
+
+### `Sit(character: Character): ()`
+Sits the given character on the seat, taking it out of any other seat first.
+Does nothing if the seat is disabled or taken by another character, or if the
+character is dead. Errors if `character` is not a
+[Character](/classes/character). Example:
+```lua
+workspace.Seat:Sit(game.Players.LocalPlayer.Character)
+```
+
+### `Leave(): ()`
+Makes the occupant get up. Does nothing if the seat is empty. Example:
+```lua
+workspace.Seat:Leave()
+```
+
+---
+
+## Events
+### `OccupantChanged: Event<Character?>`
+Fired when a character sits on or leaves the seat. Passes the new `Occupant`,
+or `nil` when the seat becomes empty.
