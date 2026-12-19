@@ -36,9 +36,9 @@ the module returns nothing. Example:
 local settings = require(workspace.Settings)
 ```
 
-### `wait(delay: number): ()`
-Yields the current thread for the given number of seconds before resuming. `delay`
-is required. Use `wait(0)` to yield for the shortest possible time. Example:
+### `wait(delay: number?): ()`
+Yields the current thread for the given number of seconds before resuming. If
+`delay` is omitted it yields for the shortest possible time. Example:
 ```lua
 print("Waiting...")
 wait(3)
