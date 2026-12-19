@@ -24,11 +24,11 @@ Stretches content to fill the available horizontal space.
 
 ---
 
-## Methods
-### `GetEnumItems(): { HorizontalAlignment }`
-Returns a table of every `HorizontalAlignment` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, alignment in Enum.HorizontalAlignment:GetEnumItems() do
-    print(alignment.Name)
+for name, item in Enum.HorizontalAlignment do
+    print(name, item.Value)
 end
 ```

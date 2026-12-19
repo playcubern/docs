@@ -28,11 +28,11 @@ An internal error occurred while processing the purchase.
 
 ---
 
-## Methods
-### `GetEnumItems(): { PurchaseFailReason }`
-Returns a table of every `PurchaseFailReason` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, item in Enum.PurchaseFailReason:GetEnumItems() do
-    print(item.Name)
+for name, item in Enum.PurchaseFailReason do
+    print(name, item.Value)
 end
 ```

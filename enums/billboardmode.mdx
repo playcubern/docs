@@ -20,11 +20,11 @@ stays upright.
 
 ---
 
-## Methods
-### `GetEnumItems(): { BillboardMode }`
-Returns a table of every `BillboardMode` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, mode in Enum.BillboardMode:GetEnumItems() do
-    print(mode.Name)
+for name, item in Enum.BillboardMode do
+    print(name, item.Value)
 end
 ```

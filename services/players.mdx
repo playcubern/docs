@@ -12,9 +12,15 @@ The Players service holds every [Player](/classes/player) currently in the game.
 
 ## Properties
 ### `LocalPlayer: Player`
-The [Player](/classes/player) that owns the local client.
+<Note iconType="regular">
+  This property is read-only.
+</Note>
+The [Player](/classes/player) that owns the local client. It is `nil` on the server.
 
 ### `PlayersCount: number`
+<Note iconType="regular">
+  This property is read-only.
+</Note>
 The number of [Player](/classes/player) instances currently in the game.
 
 ### `RespawnTime: number`

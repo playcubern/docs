@@ -13,11 +13,11 @@ A gamepass. This is currently the only kind of product.
 
 ---
 
-## Methods
-### `GetEnumItems(): { ProductKind }`
-Returns a table of every `ProductKind` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, item in Enum.ProductKind:GetEnumItems() do
-    print(item.Name)
+for name, item in Enum.ProductKind do
+    print(name, item.Value)
 end
 ```

@@ -1,0 +1,73 @@
+---
+title: "Script limits"
+description: "Limits that stop a script from freezing or crashing your game"
+icon: "gauge"
+---
+
+Cubern limits what scripts can do so that one mistake, such as an endless loop,
+can't freeze or crash your game.
+
+## Running time
+A script can run for up to 250 milliseconds at a time. After that it is stopped
+with an error:
+
+```
+exceeded 250ms time limit
+```
+
+Yielding with `wait` starts the time again, so split long work into smaller pieces:
+
+```lua
+for i = 1, 10000 do
+    local part = Instance.new("Part")
+    part.Position = Vector3.new(i, 0, 0)
+    part.Parent = workspace
+
+    if i % 100 == 0 then
+        wait(0)
+    end
+end
+```
+
+A loop that never yields is always stopped. Make sure every path through it
+reaches a `wait`:
+
+```lua
+while true do
+    wait(1) -- outside the if, so the loop always yields
+    if workspace:FindFirstChild("Part") then
+        workspace.Part.Color = Color3.fromRGB(math.random(0, 255), 0, 0)
+    end
+end
+```
+
+## Instances
+Instances made with `Instance.new` or `Clone` count towards these limits until they
+are destroyed:
+
+| Limit | Maximum at once |
+|-------|-----------------|
+| Instances created by scripts | 25,000 |
+| Scripts created by scripts | 1,000 |
+
+Past the limit, `Instance.new` and `Clone` return `nil` and an error is logged. Call
+[`Destroy`](/abstract-classes/instance#destroy-%3A-nil) on instances you no longer
+need. Setting `Parent` to `nil` is not enough.
+
+## Events
+Events can fire each other up to 50 levels deep. Past that, the event is stopped.
+This usually means two events keep firing each other, such as a
+[BindableEvent](/classes/bindableevent) that fires itself.
+
+## Property values
+Setting a property to NaN or infinity sets it to `0` and logs an error. These
+properties do accept infinity:
+
+- `Health` and `MaxHealth` on [Character](/classes/character)
+- `MaxActivationDistance` on [ClickDetector](/classes/clickdetector) and
+  [InteractionPrompt](/classes/interactionprompt)
+- `MaxDistance` on [SoundPlayer](/classes/soundplayer)
+- `HeadTrackingRange` on [Npc](/classes/npc)
+- `Value` on [NumberValue](/classes/numbervalue)
+
+Setting a read-only property also logs an error, and the script keeps running.

@@ -22,11 +22,11 @@ The input was interrupted, such as by the system cancelling a touch.
 
 ---
 
-## Methods
-### `GetEnumItems(): { InputState }`
-Returns a table of every `InputState` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, item in Enum.InputState:GetEnumItems() do
-    print(item.Name)
+for name, item in Enum.InputState do
+    print(name, item.Value)
 end
 ```

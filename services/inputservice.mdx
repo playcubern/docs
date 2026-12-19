@@ -45,7 +45,7 @@ local inputService = game:GetService("InputService")
 local origin = inputService:ProjectRayOrigin(inputService.MousePosition)
 local direction = inputService:ProjectRayNormal(inputService.MousePosition)
 
-local result = workspace:Raycast(origin, direction * 1000)
+local result = workspace:Raycast(origin, direction, 1000)
 if result then
     print("Hit", result.Instance.Name)
 end
@@ -80,7 +80,8 @@ print(inputService:GetStringForKeyCode(Enum.KeyCode.Space)) -- "Space"
 ```
 
 ### `GetKeyCodeFromString(key: string): KeyCode`
-Returns the [KeyCode](/enums/keycode) matching the given string.
+Returns the [KeyCode](/enums/keycode) matching the given string, such as `"Space"`, or `Enum.KeyCode.None` if there is
+none.
 
 ---
 

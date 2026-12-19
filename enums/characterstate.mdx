@@ -28,11 +28,11 @@ The character is sitting on a [Seat](/classes/seat).
 
 ---
 
-## Methods
-### `GetEnumItems(): { CharacterState }`
-Returns a table of every `CharacterState` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, state in Enum.CharacterState:GetEnumItems() do
-    print(state.Name)
+for name, item in Enum.CharacterState do
+    print(name, item.Value)
 end
 ```

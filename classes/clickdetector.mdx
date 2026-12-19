@@ -13,7 +13,7 @@ Detects when a player clicks or hovers over its parent, such as a
 
 ## Properties
 ### `MaxActivationDistance: number`
-How close, in studs, a player must be to interact. Example:
+How close, in studs, a player must be to interact. Defaults to `32`. Example:
 ```lua
 script.Parent.MaxActivationDistance = 32
 ```
@@ -51,7 +51,7 @@ end)
 
 ### `MouseClick: Event<Player>`
 <Note iconType="regular">
-  Only fires on the server.
+  Fires on the server and on the client of the player who clicked.
 </Note>
 Fired when a player clicks the object with the left mouse button. Example:
 ```lua
@@ -62,7 +62,7 @@ end)
 
 ### `RightMouseClick: Event<Player>`
 <Note iconType="regular">
-  Only fires on the server.
+  Fires on the server and on the client of the player who clicked.
 </Note>
 Fired when a player clicks the object with the right mouse button. Example:
 ```lua

@@ -8,19 +8,28 @@ icon: "user"
   Player inherits Instance.
 </Note>
 
-Represents a player in the game.
+Represents a player in the game. A Player cannot be destroyed or reparented.
 
 ## Properties
 ### `Username: string`
+<Note iconType="regular">
+  This property is read-only.
+</Note>
 The username of the player.
 
 ### `UserId: number`
+<Note iconType="regular">
+  This property is read-only.
+</Note>
 The unique identifier of the player's account.
 
 ### `AnimationState: number`
 The current animation state of the player.
 
 ### `Character: Character`
+<Note iconType="regular">
+  This property is read-only.
+</Note>
 The [Character](/classes/character) that represents the player's avatar in the
 3D world. Example:
 ```lua
@@ -29,4 +38,8 @@ character.Head.Color = Color3.fromHex("#ff0000")
 ```
 
 ### `PlayerGui: PlayerGui`
-The [PlayerGui](/services/playergui) that holds the UI shown to this player.
+<Note iconType="regular">
+  This property is read-only.
+</Note>
+The [PlayerGui](/services/playergui) that holds the UI shown to this player. Only available for the local player. It is
+`nil` for other players and on the server.

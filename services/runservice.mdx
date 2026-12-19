@@ -32,7 +32,7 @@ Returns true if the game is running on a mobile device.
 
 ## Events
 ### `PreSimulation: Event<number>`
-Fired every frame before physics steps. Passes the delta time in seconds.
+Fired before every physics step. Passes the delta time in seconds.
 Example:
 ```lua
 game:GetService("RunService").PreSimulation:Connect(function(deltaTime: number)

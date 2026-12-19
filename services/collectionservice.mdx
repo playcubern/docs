@@ -17,6 +17,7 @@ Returns every instance with the given tag. Example:
 local collectionService = game:GetService("CollectionService")
 
 for _, part in collectionService:GetTagged("Lava") do
+    part.CanTouch = true
     part.Touched:Connect(function(other)
         print(other.Name .. " touched lava")
     end)

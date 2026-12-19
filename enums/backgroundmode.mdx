@@ -16,11 +16,11 @@ The background renders as a flat color, set by `BackgroundFlatColor`.
 
 ---
 
-## Methods
-### `GetEnumItems(): { BackgroundMode }`
-Returns a table of every `BackgroundMode` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, mode in Enum.BackgroundMode:GetEnumItems() do
-    print(mode.Name)
+for name, item in Enum.BackgroundMode do
+    print(name, item.Value)
 end
 ```

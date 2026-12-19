@@ -10,19 +10,32 @@ icon: "brush"
 
 ## Properties
 ### `R: number`
-The red component of the color.
+The red component of the color, from `0` to `1`.
 
 ### `G: number`
-The green component of the color.
+The green component of the color, from `0` to `1`.
 
 ### `B: number`
-The blue component of the color.
+The blue component of the color, from `0` to `1`.
 
 ---
 
 ## Constructors
 ### `Color3.new(red: number?, green: number?, blue: number?): Color3`
-Creates a new Color3. All parameters default to 0 if not provided.
+Creates a new Color3 from values between `0` and `1`. Values outside that range
+are clamped, so `Color3.new(255, 255, 255)` is the same white as
+`Color3.new(1, 1, 1)`. All parameters default to 0 if not provided. Example:
+```lua
+local orange = Color3.new(1, 0.5, 0)
+```
+
+### `Color3.fromRGB(red: number?, green: number?, blue: number?): Color3`
+Creates a new Color3 from values between `0` and `255`. Values outside that range
+are clamped. All parameters default to 0 if not provided. Example:
+```lua
+local orange = Color3.fromRGB(255, 128, 0)
+local random = Color3.fromRGB(math.random(0, 255), math.random(0, 255), math.random(0, 255))
+```
 
 ### `Color3.fromHex(hex: string): Color3`
 Creates a new Color3 from a hexadecimal color string. Example:

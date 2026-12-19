@@ -37,9 +37,9 @@ Adds each component.
 **Example:**
 
 ```lua
-local a = -- a UDim with Scale 0.5, Offset 10
-local b = -- a UDim with Scale 0.25, Offset -5
-local c = a + b -- UDim(0.75, 5)
+local a = UDim.new(0.5, 10)
+local b = UDim.new(0.25, -5)
+local c = a + b -- Scale 0.75, Offset 5
 ```
 
 ---
@@ -54,6 +54,4 @@ Subtracts each component.
 
 ### Unary Minus: `-`
 
-Negates each component.
-
-`Scale` is clamped between `0` and `1`.
+Negates `Offset`. `Scale` stays the same.

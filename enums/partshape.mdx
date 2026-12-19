@@ -27,11 +27,11 @@ A capsule shape.
 
 ---
 
-## Methods
-### `GetEnumItems(): { PartShape }`
-Returns a table of every `PartShape` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, shape in Enum.PartShape:GetEnumItems() do
-    print(shape.Name)
+for name, item in Enum.PartShape do
+    print(name, item.Value)
 end
 ```

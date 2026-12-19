@@ -18,11 +18,11 @@ this mode: volumetric fog always starts at the camera.
 
 ---
 
-## Methods
-### `GetEnumItems(): { FogMode }`
-Returns a table of every `FogMode` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, mode in Enum.FogMode:GetEnumItems() do
-    print(mode.Name)
+for name, item in Enum.FogMode do
+    print(name, item.Value)
 end
 ```

@@ -7,7 +7,7 @@ icon: "draw-polygon"
 
 [GraphicsService](/services/graphicsservice) tells you what the player's device can render, so you can adapt your game's visuals and performance to it.
 
-GraphicsService is client-side only. Accessing it from the server throws an error, since the server doesn't render anything.
+Only use GraphicsService on the client. The server doesn't render anything, so the level it reports there doesn't describe any player's device.
 
 ## Rendering feature levels
 
@@ -39,9 +39,7 @@ If you do nothing, your game still runs everywhere. Unsupported effects are simp
 | Glow | ✅ | ✅ | ✅ |
 | Volumetric fog | Fake fog | Fake fog | ✅ |
 | Simple fog | ✅ | ✅ | ✅ |
-| Ambient occlusion (SSAO) | ❌ | ❌ | ✅ |
-| Screen-space reflections | ❌ | ❌ | ✅ |
-| Shadow quality | Low | Medium | High |
+| Sun shadows | ❌ | ✅ | ✅ |
 
 ## Mistakes to avoid
 

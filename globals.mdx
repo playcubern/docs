@@ -22,9 +22,23 @@ A reference to the script that is currently running. See
 ---
 
 ## Functions
-### `wait(delay: number?): ()`
-Yields the current thread for the given number of seconds before resuming. If
-`delay` is omitted it yields for the shortest possible time. Example:
+### `print(...: any): ()`
+Prints a message to the output. Example:
+```lua
+print("Hello", 123)
+```
+
+### `require(module: ModuleScript): any`
+Runs a [ModuleScript](/classes/modulescript) and returns the value it returns. The
+module only runs the first time, and later calls return the same value. Errors if
+the module returns nothing. Example:
+```lua
+local settings = require(workspace.Settings)
+```
+
+### `wait(delay: number): ()`
+Yields the current thread for the given number of seconds before resuming. `delay`
+is required. Use `wait(0)` to yield for the shortest possible time. Example:
 ```lua
 print("Waiting...")
 wait(3)
@@ -36,3 +50,10 @@ Prints a warning message to the output, similar to `print`. Example:
 ```lua
 warn("Something looks off:", value)
 ```
+
+---
+
+## Libraries
+The standard Luau libraries `string`, `table`, `math`, `os`, `bit32`, `utf8`,
+`coroutine` and `vector` are available. There is no `task` library, so use `wait`
+instead of `task.wait`.

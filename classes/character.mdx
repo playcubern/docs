@@ -16,7 +16,8 @@ Its [BodyPart](/classes/bodypart) children are `Head`, `Torso`, `LeftArm`,
 
 ## Properties
 ### `Health: number`
-The current health of the character. When it reaches `0`, the character dies.
+The current health of the character, clamped between `0` and `MaxHealth`. When it
+reaches `0`, the character dies.
 Example:
 ```lua
 game.Players.LocalPlayer.Character.Health = 50
@@ -112,7 +113,7 @@ any `MoveTo` in progress. Example:
 local character = workspace.Npc.Character
 
 character:Move(Vector3.new(1, 0, 0))
-task.wait(2)
+wait(2)
 character:Move(Vector3.new(0, 0, 0))
 ```
 
@@ -138,10 +139,10 @@ Makes the character jump.
 
 ## Events
 ### `HealthChanged: Event`
-Fired when the character's `Health` changes. Example:
+Fired when the character's `Health` is set. Passes no arguments. Example:
 ```lua
-game.Players.LocalPlayer.Character.HealthChanged:Connect(function(health)
-    print("Health is now", health)
+game.Players.LocalPlayer.Character.HealthChanged:Connect(function()
+    print("Health is now", game.Players.LocalPlayer.Character.Health)
 end)
 ```
 

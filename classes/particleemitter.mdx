@@ -97,6 +97,7 @@ shown to every client. Example:
 local emitter = script.Parent
 
 -- Burst of sparks when touched
+emitter.Parent.CanTouch = true
 emitter.Parent.Touched:Connect(function()
     emitter:Emit(50)
 end)

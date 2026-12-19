@@ -52,7 +52,7 @@ You can also reference objects using the dot operator:
 local myPart = workspace.Part
 ```
 
-* This is shorter, but **will throw an error** if `Part` doesn’t exist.
+* This is shorter, but if `Part` doesn’t exist it logs an error to the output and gives you `nil`. Using that `nil`, such as `myPart.Name`, then stops your script.
 * Use it only when you are sure the object is present.
 
 Use `FindFirstChild` when working with dynamic or user-created objects.
@@ -69,7 +69,7 @@ myPart.Name = "MyFavouritePart"
 print(myPart.Name)  -- Output: MyFavouritePart
 ```
 
-* You can manipulate other properties in the same way, like `Position`, `Size`, or `Transparency`.
+* You can manipulate other properties in the same way, like `Position`, `Scale`, or `Transparency`.
 
 Changing object names may break scripts that reference the original name. Be cautious when renaming objects dynamically.
 
@@ -90,7 +90,7 @@ Try creating a few parts and experimenting with:
 
 * `Name`
 * `Position`
-* `Size`
+* `Scale`
 
 Observe how your scripts behave with both `FindFirstChild` and dot indexing.
 

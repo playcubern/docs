@@ -16,11 +16,11 @@ The trail's color is added to what is behind it, making it glow.
 
 ---
 
-## Methods
-### `GetEnumItems(): { TrailBlendMode }`
-Returns a table of every `TrailBlendMode` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, item in Enum.TrailBlendMode:GetEnumItems() do
-    print(item.Name)
+for name, item in Enum.TrailBlendMode do
+    print(name, item.Value)
 end
 ```

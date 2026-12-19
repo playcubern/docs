@@ -29,7 +29,8 @@
             "pages": [
               "index",
               "the-basics",
-              "globals"
+              "globals",
+              "script-limits"
             ]
           },
           {

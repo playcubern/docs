@@ -52,15 +52,17 @@ Whether the instance is unaffected by physics.
 Whether the instance can collide with other instances.
 
 ### `CanTouch: boolean`
-Whether the instance fires `Touched` and `TouchEnded`.
+Whether the instance fires `Touched` and `TouchEnded`. Defaults to `false`, so set
+it to `true` before using those events.
 
 ---
 
 ## Events
 ### `Touched: Event<DynamicInstance>`
 Fired when another DynamicInstance starts touching this one. Passes the other
-instance. Example:
+instance. Requires `CanTouch` to be `true`. Example:
 ```lua
+workspace.Part.CanTouch = true
 workspace.Part.Touched:Connect(function(other: DynamicInstance)
     print(other.Name .. " touched the part")
 end)
@@ -68,7 +70,7 @@ end)
 
 ### `TouchEnded: Event<DynamicInstance>`
 Fired when another DynamicInstance stops touching this one. Passes the other
-instance.
+instance. Requires `CanTouch` to be `true`.
 
 ---
 

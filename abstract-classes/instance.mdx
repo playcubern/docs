@@ -23,7 +23,8 @@ print(workspace.Part.Name) -- outputs the name which would be "Part" here.
 The classname of the instance.
 
 ### `Parent: Instance`
-The parent of the instance inside the game.
+The parent of the instance inside the game. Services, Players and Characters cannot
+be reparented.
 
 <Warning iconType="regular">
   Setting `Parent` to `nil` does not free the instance or its memory — it just
@@ -40,7 +41,7 @@ print(workspace.Part:Clone()) -- nil
 ```
 
 ### `Tags: { string }`
-The tags on the instance. To change them, use [`AddTag`](#addtag-tag%3A-string-%3A-boolean)
+The tags on the instance. To change them, use [`AddTag`](#addtag-tag%3A-string-%3A-nil)
 and [`RemoveTag`](#removetag-tag%3A-string-%3A-nil). Example:
 ```lua
 for _, tag in workspace.Part.Tags do
@@ -53,6 +54,7 @@ end
 ## Constructors
 ### `Instance.new(className: string, parent: Instance?): Instance`
 Creates a new instance of the given class. Optionally parents it to `parent`.
+Returns `nil` if the [instance limit](/script-limits#instances) is reached.
 Example:
 ```lua
 local part = Instance.new("Part")
@@ -63,8 +65,9 @@ part.Parent = workspace
 
 ## Methods
 ### `Clone(): Instance?`
-Clones the instance and its descendants. Returns `nil` if `Archivable` is
-`false`. Example:
+Clones the instance and its descendants. The clone has no parent until you set one.
+Returns `nil` if `Archivable` is `false` or the
+[instance limit](/script-limits#instances) is reached. Example:
 ```lua
 local part = workspace.Part
 local newPart = part:Clone()
@@ -139,7 +142,7 @@ Sets the value of the attribute with the given name.
 ### `GetAttributes(): { [string]: any }`
 Returns a table of all attributes on the instance keyed by name.
 
-### `AddTag(tag: string): boolean`
+### `AddTag(tag: string): nil`
 Adds the tag to the instance. Replicates to clients when called on the server.
 Example:
 ```lua
@@ -169,7 +172,7 @@ Returns a table containing all of the children instances of this instance.
 Returns a table containing all of the descendants of this instance.
 
 ### `GetFullName(): string`
-Returns the full name of the instance. Example: `Workspace.Part`
+Returns the full name of the instance. Example: `game.Workspace.Part`
 
 ### `GetTags(): { any }`
 Returns all the tags associated with the instance.

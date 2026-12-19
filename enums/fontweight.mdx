@@ -28,11 +28,11 @@ A black (heaviest) font weight.
 
 ---
 
-## Methods
-### `GetEnumItems(): { FontWeight }`
-Returns a table of every `FontWeight` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, weight in Enum.FontWeight:GetEnumItems() do
-    print(weight.Name)
+for name, item in Enum.FontWeight do
+    print(name, item.Value)
 end
 ```

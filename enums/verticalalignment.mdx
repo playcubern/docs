@@ -23,11 +23,11 @@ Stretches content to fill the available vertical space.
 
 ---
 
-## Methods
-### `GetEnumItems(): { VerticalAlignment }`
-Returns a table of every `VerticalAlignment` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, alignment in Enum.VerticalAlignment:GetEnumItems() do
-    print(alignment.Name)
+for name, item in Enum.VerticalAlignment do
+    print(name, item.Value)
 end
 ```

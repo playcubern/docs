@@ -16,11 +16,11 @@ Stacks children from left to right.
 
 ---
 
-## Methods
-### `GetEnumItems(): { FillDirection }`
-Returns a table of every `FillDirection` value. Example:
+## Listing every value
+Loop over the enum to get the name and [EnumItem](/types/enumitem) of each value,
+in no particular order:
 ```lua
-for _, direction in Enum.FillDirection:GetEnumItems() do
-    print(direction.Name)
+for name, item in Enum.FillDirection do
+    print(name, item.Value)
 end
 ```
